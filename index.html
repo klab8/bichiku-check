@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#174da8">
+<meta name="referrer" content="no-referrer">
+<title>わが家の備蓄点検表｜KLAB8</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js">
+</script>
+</head>
+<body>
+<header>
+<div class="wrap flex">
+<h1>
+<svg viewBox="0 0 40 40" aria-hidden="true">
+<path fill="#2059bd" d="M1 16L20 1l19 15v18q0 4-5 4H6q-5 0-5-4z"/>
+<path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M11 23l6 6 12-13"/>
+</svg>わが家の備蓄点検表</h1>
+<button id="manage">記録の管理</button>
+</div>
+</header>
+<main class="wrap">
+<div id="warning" role="alert">
+</div>
+<section class="overview">
+<div class="hero">
+<svg class="art" viewBox="0 0 270 210" aria-hidden="true">
+<circle cx="144" cy="125" r="102" fill="#4375ce"/>
+<circle cx="144" cy="125" r="84" fill="#5487df"/>
+<g fill="#ffdd86">
+<path id="spark" d="M35 36l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/>
+<use href="#spark" x="189" y="-14"/>
+<use href="#spark" x="212" y="62"/>
+</g>
+<ellipse cx="136" cy="190" rx="127" ry="10" fill="#133e8f"/>
+<g stroke-linejoin="round" stroke="#10377d" stroke-width="3">
+<path fill="#c37b36" d="M37 106l21-35h145l21 35z"/>
+<g id="bottle">
+<rect x="65" y="31" width="23" height="14" rx="3" fill="#38a9da"/>
+<path fill="#dcf9ff" d="M66 45h21q0 7 10 16v70H55V61q11-9 11-16z"/>
+<path d="M56 72h40v33H56" fill="#64d8fa"/>
+<path stroke="white" d="M63 65h25"/>
+</g>
+<use href="#bottle" x="37" y="-12"/>
+<g transform="rotate(13 170 85)">
+<rect x="143" y="41" width="58" height="83" rx="6" fill="#ffca63"/>
+<path d="M144 52h56" stroke="#dd802c"/>
+<circle cx="172" cy="78" r="17" stroke="none" fill="#fff6d9"/>
+<path d="M163 80q17 1 16-14-17 0-16 14" fill="#229278" stroke="none"/>
+</g>
+<path d="M37 106h187v81H37z" fill="#e79a41"/>
+<path d="M37 106h151v81H37z" fill="#ffc76d"/>
+<path d="M37 106l-19 28h151l19-28z" fill="#ffdb96"/>
+<path d="M188 106l17 28h38l-19-28z" fill="#f9ad49"/>
+<rect x="86" y="146" width="52" height="29" rx="5" fill="#fff9e9" stroke="none"/>
+<path d="M102 160l7 6 13-13" stroke-width="5" stroke="#12876e" fill="none"/>
+<rect x="4" y="148" width="60" height="41" rx="9" fill="#f87551"/>
+<path d="M22 148v-8h23v8" fill="none"/>
+<path stroke="white" stroke-width="6" d="M34 157v22m-11-11h22"/>
+<rect x="183" y="142" width="75" height="49" rx="8" fill="#99e8c8"/>
+<circle cx="205" cy="166" r="14" fill="#254c89"/>
+<path d="M224 157h25m-25 9h12m-12 8h18m-1-32 16-39"/>
+</g>
+</svg>
+<div class="stat">
+<div id="rank" aria-live="polite">
+</div>
+<div class="percent">
+<strong id="percent">
+</strong>%</div>
+<b>基本3品の達成率</b>
+<div class="track">
+<i id="bar">
+</i>
+</div>
+<small id="next">
+</small>
+</div>
+</div>
+<div class="setup">
+<div class="flex">
+<h2>世帯の設定</h2>
+<button id="how">計算方法</button>
+</div>
+<div class="flex">
+<label for="people">人数</label>
+<select id="people">
+</select>
+</div>
+<div class="flex">
+<span>備蓄日数</span>
+<div class="seg">
+<button id="three">3日分</button>
+<button id="seven">7日分</button>
+</div>
+</div>
+<small>食料は最低3日分、できれば1週間分を目安に。</small>
+</div>
+</section>
+<nav aria-label="メイン">
+<button>
+<span>
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 10l9-7 9 7v11h-6v-7H9v7H3z"/>
+</svg>
+</span>基本の備蓄</button>
+<button>
+<span>
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 5H4v16h16V5h-5M9 3h6v4H9zM8 14l3 3 5-6"/>
+</svg>
+</span>生活用品</button>
+<button>
+<span>
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2 3h3l3 13h11l3-9H6M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M20 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/>
+</svg>
+</span>買い物</button>
+<button>
+<span>
+<svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+<path d="M12 6Q8 3 2 5v15q6-2 10 0 5-2 10 0V5q-6-2-10 1v14"/>
+</svg>
+</span>出典・使い方</button>
+</nav>
+<section id="view">
+</section>
+<footer>
+<span>KLAB8　家庭向け自主点検ツール　v1.1</span>
+<span>行政機関の公式サービスではありません。</span>
+</footer>
+</main>
+<dialog id="sheet" aria-labelledby="heading">
+<div class="flex">
+<h2 id="heading">
+</h2>
+<button id="closeSheet" aria-label="閉じる">×</button>
+</div>
+<div id="inside">
+</div>
+</dialog>
+<div id="toast" role="status" hidden>
+</div>
+</body>
+</html>
