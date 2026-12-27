@@ -183,7 +183,14 @@ $('percent').textContent=n;$('bar').style.width=n+'%'
 $('next').textContent=r===4?'基本3品が目標に到達':('次のランクまで '+(25-n%25)+'%')
 if(tab>1)return
 let list=tab?life:base
-for(let i of list){let el=$('status'+i);if(el)el.innerHTML=!goal(i)?'対象外':(s.custom[id(i)]!=null?'指定 ':basis[i][1].includes('仮設定')?'仮目標 ':'目標 ')+goal(i)+unit(i)+'　'+(pending(i)?'<b class="need">数量未確認</b>':left(i)?'<b class="need">あと '+left(i)+unit(i)+'</b>':'<b class="ok">✓ 達成</b>')}
+for(const i of list){
+ const el=$('status'+i);if(!el)continue;
+ if(!goal(i)){el.textContent='対象外';continue}
+ const tag=document.createElement('b');
+ tag.className=pending(i)||left(i)?'need':'ok';
+ tag.textContent=pending(i)?'数量未確認':left(i)?'あと '+left(i)+unit(i):'✓ 達成';
+ el.replaceChildren((s.custom[id(i)]!=null?'指定 ':basis[i][1].includes('仮設定')?'仮目標 ':'目標 ')+goal(i)+unit(i)+'　',tag)
+}
 $('progress').textContent=list.filter(i=>goal(i)&&!missing(i)).length+' / '+list.filter(goal).length+'品 達成'
 $('hint').textContent=tab?'「詳細・出典」で目標を変更できます。仮設定の数量は家庭に合わせて調整してください。':(left(0)?'水は2Lボトルであと'+Math.ceil(left(0)/2)+'本分。':'水は目標量に達しています。')+' 食料は1人が1回に食べる量を1食として入力してください。'
 }
@@ -191,8 +198,10 @@ $('hint').textContent=tab?'「詳細・出典」で目標を変更できます�
 function edit(i){
 let [ref,type,note]=basis[i]
 openSheet(items[i],'<p><span class="tag">'+type+'</span>　'+auto(i)+unit(i)+'</p><p>'+note+'</p><div class="sub">'+link(ref)+'</div>'+(type.includes('仮設定')?'<p class="sub">資料は品目の参考です。数量はKLAB8の仮設定です。</p>':'')+
-'<form id="editForm">'+(i<3?'':'<div class="field flex"><label for="amount">世帯の目標</label><div><input required type="number" id="amount" min="0" max="99999" inputmode="numeric" value="'+goal(i)+'"> '+unit(i)+'</div></div><small>'+s.p+'人・'+s.d+'日分に適用。0で対象外。</small>')+
-'<div class="field"><label for="when">次回点検日（任意）</label><br><input type="date" id="when" min="1900-01-01" max="9999-12-31" value="'+(s.dates[i]||'')+'"></div><small>30日前からアプリ内に表示。通知は送信しません。</small><div class="tools">'+(i>=3?'<button type="button" id="restore">自動に戻す</button>':'')+'<button class="filled">保存</button></div></form>')
+'<form id="editForm">'+(i<3?'':'<div class="field flex"><label for="amount">世帯の目標</label><div><input required type="number" id="amount" min="0" max="99999" inputmode="numeric" > '+unit(i)+'</div></div><small>'+s.p+'人・'+s.d+'日分に適用。0で対象外。</small>')+
+'<div class="field"><label for="when">次回点検日（任意）</label><br><input type="date" id="when" min="1900-01-01" max="9999-12-31" ></div><small>30日前からアプリ内に表示。通知は送信しません。</small><div class="tools">'+(i>=3?'<button type="button" id="restore">自動に戻す</button>':'')+'<button class="filled">保存</button></div></form>')
+$('when').value=s.dates[i]||''
+if(i>=3)$('amount').value=goal(i)
 let reset=false
 if(i>=3){$('restore').onclick=()=>{reset=true;$('amount').value=auto(i);$('amount').focus()};$('amount').oninput=()=>reset=false}
 $('editForm').onsubmit=e=>{e.preventDefault();if(i>=3){if(reset)delete s.custom[id(i)];else if($('amount').valueAsNumber!==goal(i))s.custom[id(i)]=$('amount').valueAsNumber}
@@ -201,11 +210,13 @@ save();$('sheet').close();render();msg('点検表を更新しました')}
 }
 
 function row(i){let x=items[i]
-return '<div class="row" data-id="'+i+'">'+icon(i)+'<div class="desc"><b>'+x+'</b><div class="sub" id="status'+i+'"></div>'+(s.dates[i]?'<small class="'+(due(i)?'late':'')+'">'+dateText(i)+'</small>':'')+'</div><button class="detail" aria-label="'+x+'の詳細・出典">詳細・出典</button><div class="count"><button aria-label="'+x+'を減らす">−</button><input type="number" min="0" max="99999" step="'+(i?1:0.1)+'" inputmode="'+(i?'numeric':'decimal')+'" aria-label="'+x+'の在庫（'+unit(i)+'）" placeholder="未入力" value="'+(pending(i)?'':s.q[i])+'"><span class="unit">'+unit(i)+'</span><button aria-label="'+x+'を増やす">＋</button></div></div>'}
+return '<div class="row" data-id="'+i+'">'+icon(i)+'<div class="desc"><b>'+x+'</b><div class="sub" id="status'+i+'"></div>'+(s.dates[i]?'<small class="'+(due(i)?'late':'')+'"></small>':'')+'</div><button class="detail" aria-label="'+x+'の詳細・出典">詳細・出典</button><div class="count"><button aria-label="'+x+'を減らす">−</button><input type="number" min="0" max="99999" step="'+(i?1:0.1)+'" inputmode="'+(i?'numeric':'decimal')+'" aria-label="'+x+'の在庫（'+unit(i)+'）" placeholder="未入力" ><span class="unit">'+unit(i)+'</span><button aria-label="'+x+'を増やす">＋</button></div></div>'}
 
 function bindRows(){
 document.querySelectorAll('.row').forEach(r=>{
 const i=+r.dataset.id,el=r.querySelector('input')
+el.value=pending(i)?'':s.q[i]
+const date=r.querySelector('small');if(date)date.textContent=dateText(i)
 r.querySelector('.detail').onclick=()=>edit(i)
 
 function set(v){let previous=s.q[i],wasMissing=missing(i),old=score(),f=i?1:10;s.unknown=s.unknown.filter(x=>x!==i);s.q[i]=Math.min(99999,Math.max(0,Math.round(v*f)/f));save();summary();stockFeedback(i,previous,old,wasMissing)}
